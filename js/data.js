@@ -170,6 +170,7 @@ export async function salvarConfigGeral(id, dados) {
 /* SUBS */
 
 export async function criarSubsPadraoSeNecessario() {
+  await migrarA19ParaA18();
   const snap = await getDocs(collection(db, COLLECTION_ROOT));
   const subsExistentes = new Map(snap.docs.map(docSnap => [docSnap.id, docSnap.data()]));
   const migracaoSnap = await getDoc(configDoc(MIGRACAO_SUBS_OFICIAIS_ID));
@@ -270,6 +271,30 @@ export async function criarSubsPadraoSeNecessario() {
     aplicadoEm: getTodayISO(),
     subs: SUBS_OFICIAIS
   });
+}
+
+async function migrarA19ParaA18() {
+  const origem = await getDoc(subDoc("A19"));
+  if (!origem.exists() || origem.data().migradoPara === "A18") return;
+
+  const destino = await getDoc(subDoc("A18"));
+  if (destino.exists()) throw new Error("Migração A19: já existe um sub A18; nenhum dado foi alterado.");
+
+  const colecoes = ["membros", "obras", "verificacoes", "config"];
+  const snapshots = await Promise.all(colecoes.map(nome => getDocs(collection(db, COLLECTION_ROOT, "A19", nome))));
+  const quantidade = snapshots.reduce((total, snap) => total + snap.size, 0);
+  if (quantidade > 498) throw new Error("Migração A19: quantidade de registros excede o limite de uma operação segura.");
+
+  const batch = writeBatch(db);
+  snapshots.forEach((snap, indice) => snap.docs.forEach(registro => {
+    batch.set(doc(db, COLLECTION_ROOT, "A18", colecoes[indice], registro.id), registro.data());
+  }));
+  const dados = origem.data();
+  const renomear = valor => typeof valor === "string" ? valor.replace(/A\s*-?\s*19\b/gi, "A-18") : valor;
+  const modelos = Object.fromEntries(Object.entries(dados.modelos || {}).map(([chave, valor]) => [chave, renomear(valor)]));
+  batch.set(subDoc("A18"), { ...dados, id: "A18", nome: renomear(dados.nome), botao: renomear(dados.botao), subtitulo: renomear(dados.subtitulo), modelos });
+  batch.update(subDoc("A19"), { ativo: false, migradoPara: "A18" });
+  await batch.commit();
 }
 
 export async function listarSubs() {
