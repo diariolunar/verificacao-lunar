@@ -10,12 +10,13 @@ import {
   salvarPreparacaoAtividade
 } from "./data.js";
 
-function somenteExportar(subId, dados, titulo, gerar) {
-  if (podeEditarPreparacao(subId)) return false;
-  const view = document.getElementById("view");
-  view.innerHTML = `<section class="card"><h3>${titulo}</h3><p>${dados ? escapeHTML(dados.obra || "") : "Nenhuma preparação salva pelo A-6 ou A-7."}</p><button class="btn" type="button" ${dados ? "" : "disabled"}>Exportar</button></section>`;
-  view.querySelector("button").onclick = () => abrirExportacao(titulo, gerar(subId, dados));
-  return true;
+function configurarSomenteLeitura(form, dadosSalvos) {
+  if (!dadosSalvos) {
+    form.insertAdjacentHTML("afterbegin", "<p>Nenhuma preparação salva pelo A-6 ou A-7.</p>");
+  }
+  for (const campo of form.querySelectorAll("input, select")) campo.disabled = true;
+  form.querySelector('[type="submit"]').disabled = !dadosSalvos;
+  form.querySelector(".btn.secondary")?.remove();
 }
 
 function campoTexto(id, label, tipo = "text", atributos = "") {
@@ -410,7 +411,6 @@ export async function renderPrepararLeituraLunarPage(context) {
   const salvarPreparacao = context.salvarPreparacaoAtividade || salvarPreparacaoAtividade;
   const dadosSalvos = await buscarPreparacao(subId, "leituraLunar");
   if (!podeEditarPreparacao(subId)) setSubtitle("Exportar Leitura Lunar");
-  if (somenteExportar(subId, dadosSalvos, "Leitura Lunar", gerarLeituraLunar)) return;
 
   setSubtitle("Prepare e exporte a Leitura Lunar no padrão do sub.");
 
@@ -509,6 +509,7 @@ export async function renderPrepararLeituraLunarPage(context) {
 
   selectCapitulosCurtos.addEventListener("change", atualizarCampoCapitulosCurtos);
   atualizarCampoCapitulosCurtos();
+  if (!podeEditarPreparacao(subId)) configurarSomenteLeitura(form, dadosSalvos);
 
   function coletarLeituraLunar() {
     const comuns = obterDadosComuns(form);
@@ -538,7 +539,7 @@ export async function renderPrepararLeituraLunarPage(context) {
 
   form.addEventListener("submit", event => {
     event.preventDefault();
-    const texto = gerarLeituraLunar(subId, coletarLeituraLunar());
+    const texto = gerarLeituraLunar(subId, podeEditarPreparacao(subId) ? coletarLeituraLunar() : dadosSalvos);
 
     abrirExportacao("Leitura Lunar", texto);
   });
@@ -551,7 +552,6 @@ export async function renderPrepararChuvaEstrelasPage(context) {
   const salvarPreparacao = context.salvarPreparacaoAtividade || salvarPreparacaoAtividade;
   const dadosSalvos = await buscarPreparacao(subId, "chuvaEstrelas");
   if (!podeEditarPreparacao(subId)) setSubtitle("Exportar Chuva de Estrelas");
-  if (somenteExportar(subId, dadosSalvos, "Chuva de Estrelas", gerarChuvaEstrelas)) return;
 
   setSubtitle("Prepare e exporte a Chuva de Estrelas no padrão do sub.");
 
@@ -585,6 +585,7 @@ export async function renderPrepararChuvaEstrelasPage(context) {
   preencherDadosComuns(form, dadosSalvos);
   form.elements.numeroCapitulos.value = dadosSalvos?.numeroCapitulos || "";
   form.elements.prazo.value = dadosSalvos?.prazo || "";
+  if (!podeEditarPreparacao(subId)) configurarSomenteLeitura(form, dadosSalvos);
 
   function coletarChuvaEstrelas() {
     const comuns = obterDadosComuns(form);
@@ -611,7 +612,7 @@ export async function renderPrepararChuvaEstrelasPage(context) {
 
   form.addEventListener("submit", event => {
     event.preventDefault();
-    const texto = gerarChuvaEstrelas(subId, coletarChuvaEstrelas());
+    const texto = gerarChuvaEstrelas(subId, podeEditarPreparacao(subId) ? coletarChuvaEstrelas() : dadosSalvos);
 
     abrirExportacao("Chuva de Estrelas", texto);
   });
