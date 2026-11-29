@@ -9,7 +9,8 @@ if (!Object.hasOwn(subs, sub)) {
   document.getElementById("titulo").textContent = `Cadastro • ${subs[sub]}`;
   document.body.dataset.sub = sub;
   const identidade = document.getElementById("identidade");
-  identidade.src = `./assets/banners/${sub.toLowerCase()}-v2.png`;
+  identidade.fetchPriority = "high";
+  identidade.src = `./assets/banners/${sub.toLowerCase()}-v2.webp`;
   identidade.alt = `Identidade visual ${subs[sub]}`;
   identidade.hidden = false;
   for (const [select, campo, input] of [["longos", "longosCampo", "capitulosLongos"], ["curtos", "curtosCampo", "capitulosCurtos"]]) {

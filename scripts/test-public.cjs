@@ -17,7 +17,7 @@ withDb(async db=>{
   assert.equal(ws.size,2);
   assert(ws.docs.every(w=>w.get('observacoes')===''));
   for(const sub of ['a1','a2','a6','a7','a10','a13','a15','a18','portal']){
-   const r=await fetch(origin+'/assets/banners/'+sub+'-v2.png',{method:'HEAD'});assert.equal(r.status,200);assert.match(r.headers.get('content-type'),/image/);
+   const r=await fetch(origin+'/assets/banners/'+sub+'-v2.webp',{method:'HEAD'});assert.equal(r.status,200);assert.match(r.headers.get('content-type'),/image\/webp/);
   }
   console.log('Production: concurrent retry, existing member, links, blank triggers, validation and nine banner assets passed.');
  }finally{
