@@ -92,6 +92,20 @@ export function gerarLeituraLunar(subId, dados) {
 🍁 Capítulos com menos de 500 palavras? ${capitulosCurtos}
 
 🔶🔶🔶🔶🔶🔶🔶🔶🔶🔶🔶🔶🔶🔶🔶`,
+    A2: `🐉✨🧙‍♀️ ⋆｡˚✦ ─ ⭒ ─ ✦˚｡⋆ 🏰✨🧚‍♀️
+
+⤷✨🧚‍♀️  CHUVA DE ESTRELAS ˎˊ˗
+
+📖Nome da Obra: ${dados.obra}
+👤 Autor: ${dados.autor}
+🧙‍♀️ User: ${dados.user}
+🔗 Link: ${dados.link}
+📜 Número de Capítulos: ${dados.numeroCapitulos}
+
+👁️  PRAZO: Sábado - Dia ${prazo} às 12h
+📖 Enviar o vídeo ou os prints para o ADM Duda: +55 35 9868-4945
+
+🐉✨🧙‍♀️ ⋆｡˚✦ ─ ⭒ ─ ✦˚｡⋆ 🏰✨🧚‍♀️`,
     A6: `𖤐𖤐𖤐𖤐𖤐𖤐𖤐𖤐𖤐𖤐𖤐𖤐𖤐𖤐𖤐𖤐
 
 🔥 LEITURA LUNAR 🔥
@@ -163,6 +177,84 @@ export function formatarDataCurta(dataISO) {
 export function gerarChuvaEstrelas(subId, dados) {
   const prazo = formatarDataCurta(dados.prazo);
   const modelos = {
+    A10: `━─────── • 𝐒𝐔𝐁 𝐀-10 • ───────━
+🔥🪽CHUVA DE ESTRELAS
+
+🌋 Nome da Obra: ${dados.obra}
+🪽 Autor: ${dados.autor}
+🔥 User: ${dados.user}
+🔗 Link: ${dados.link}
+🪶 Número de Capítulos: ${dados.numeroCapitulos}
+
+👁️  PRAZO: Sábado - Dia ${prazo} às 12h
+📖 Enviar o vídeo ou os prints para o ADM Duda: +55 35 9868-4945
+
+━─────── • 𝐏𝐫𝐨𝐣. 𝐋𝐮𝐧𝐚𝐫 • ───────━`,
+    A13: `∘₊✧──────── ☾ ────────✧₊∘
+
+𓆩❦𓆪 𝐋𝐔𝐀𝐑 𝐏𝐑𝐎𝐅𝐀𝐍𝐎 • 𝐀-𝟏𝟑 𓆩❦𓆪
+
+✦ 𝐂𝐇𝐔𝐕𝐀 𝐃𝐄 𝐄𝐒𝐓𝐑𝐄𝐋𝐀𝐒 ✦
+
+∘₊✧──────── ☾ ────────✧₊∘
+
+𓉸 𝕹𝖔𝖒𝖊 𝖉𝖆 𝕺𝖇𝖗𝖆: ${dados.obra}
+❦ 𝕬𝖚𝖙𝖔𝖗: ${dados.autor}
+☯️︎ 𝖀𝖘𝖊𝖗: ${dados.user}
+✧ 𝕷𝖎𝖓𝖐: ${dados.link}
+☾ 𝕹𝖚́𝖒𝖊𝖗𝖔 𝖉𝖊 𝕮𝖆𝖕𝖎́𝖙𝖚𝖑𝖔𝖘: ${dados.numeroCapitulos}
+
+✦ ─────── ☾ ─────── ✦
+
+𓆩❦𓆪 𝕻𝖗𝖆𝖟𝖔: Sábado - Dia ${prazo} às 12h
+𓉸 𝕰𝖓𝖛𝖎𝖆𝖗 𝖔 𝖛𝖎́𝖉𝖊𝖔 𝖔𝖚 𝖔𝖘 𝖕𝖗𝖎𝖓𝖙𝖘 𝖕𝖆𝖗𝖆 𝖆 𝕬𝕯𝕸 𝕯𝖚𝖉𝖆:
++55 35 9868-4945
+
+∘₊✧──── 𝐏𝐑𝐎𝐉. 𝐋𝐔𝐍𝐀𝐑 ────✧₊∘`,
+    A15: `🌸 ⋆｡˚♡ ──────────── ♡˚｡⋆ 🌸
+
+🌠CHUVA DE ESTRELAS🌠
+
+🌸 Nome da Obra: ${dados.obra}
+🩷 Autor: ${dados.autor}
+💐 User: ${dados.user}
+🔗 Link: ${dados.link}
+💗 Número de Capítulos: ${dados.numeroCapitulos}
+
+👁️  PRAZO: Sábado - Dia ${prazo} às 12h
+📖 Enviar o vídeo ou os prints para o ADM Duda: +55 35 9868-4945
+
+🌸 ⋆｡˚♡ ──────────── ♡˚｡⋆ 🌸`,
+    A18: `｡･ﾟﾟ･　☾︎　🪷　✧　🌙　✧　🪷　☽︎　･ﾟﾟ･｡
+
+　　　　🌠CHUVA DE ESTRELAS🌠
+
+· · ───── · 🦋  · ───── · ·
+
+📖 Nome da Obra: ${dados.obra}
+🪷 Autor: ${dados.autor}
+🤍 User: ${dados.user}
+🔗 Link: ${dados.link}
+🌙 Número de Capítulos: ${dados.numeroCapitulos}
+
+👁️  PRAZO: Sábado - Dia ${prazo} às 12h
+📖 Enviar o vídeo ou os prints para o ADM Duda: +55 35 9868-4945
+
+🪷🪷🪷🪷🪷🪷🪷🪷🪷🪷🪷🪷🪷🪷🪷`,
+    A2: `🐉✨🧙‍♀️ ⋆｡˚✦ ─ ⭒ ─ ✦˚｡⋆ 🏰✨🧚‍♀️
+
+⤷✨🧚‍♀️  CHUVA DE ESTRELAS ˎˊ˗
+
+📖Nome da Obra: ${dados.obra}
+👤 Autor: ${dados.autor}
+🧙‍♀️ User: ${dados.user}
+🔗 Link: ${dados.link}
+📜 Número de Capítulos: ${dados.numeroCapitulos}
+
+👁️  PRAZO: Sábado - Dia ${prazo} às 12h
+📖 Enviar o vídeo ou os prints para o ADM Duda: +55 35 9868-4945
+
+🐉✨🧙‍♀️ ⋆｡˚✦ ─ ⭒ ─ ✦˚｡⋆ 🏰✨🧚‍♀️`,
     A1: `🏮🔥 Cʜᴀᴍᴀ ᴇᴛᴇʀɴᴀ 🅐 ❶ 🐦‍🔥🍁
      ✨ CHUVA DE ESTRELAS✨
 
