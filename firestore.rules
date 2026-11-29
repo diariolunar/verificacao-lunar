@@ -2,7 +2,7 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     function estaLogado() { return request.auth != null; }
-    function subPermitido(sub) { return sub in ['A1', 'A2', 'A6', 'A7', 'A15', 'A18', 'PORTAL']; }
+    function subPermitido(sub) { return sub in ['A1', 'A2', 'A6', 'A7', 'A10', 'A13', 'A15', 'A18', 'PORTAL']; }
     function texto(v, max) { return v is string && v.size() > 0 && v.size() <= max; }
     match /{document=**} { allow read, write: if estaLogado(); }
     match /v2_subs/{sub}/membros/{id} {

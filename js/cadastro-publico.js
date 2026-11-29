@@ -1,7 +1,7 @@
 import { db } from "./firebase.js";
 import { collection, doc, writeBatch } from "https://www.gstatic.com/firebasejs/12.12.1/firebase-firestore.js";
 
-const subs = { A1: "Chama Eterna", A2: "Entre Reinos", A6: "Trono Profano", A7: "Margens de Mundos", A15: "Pétalas ao Vento", A18: "Luar Sereno", PORTAL: "Portal Lunar" };
+const subs = { A1: "Chama Eterna", A2: "Entre Reinos", A6: "Trono Profano", A7: "Margens de Mundos", A10: "Quasar", A13: "Luar Profano", A15: "Pétalas ao Vento", A18: "Luar Sereno", PORTAL: "Portal Lunar" };
 const sub = new URLSearchParams(location.search).get("sub")?.toUpperCase();
 const form = document.getElementById("cadastro");
 const mensagem = document.getElementById("mensagem");
@@ -10,6 +10,11 @@ if (!Object.hasOwn(subs, sub)) {
   document.getElementById("titulo").textContent = "Link de cadastro inválido";
 } else {
   document.getElementById("titulo").textContent = `Cadastro • ${subs[sub]}`;
+  document.body.dataset.sub = sub;
+  const identidade = document.getElementById("identidade");
+  identidade.src = `./assets/subs/${sub.toLowerCase()}.${sub === "A2" ? "jpg" : "png"}`;
+  identidade.alt = `Identidade visual ${subs[sub]}`;
+  identidade.hidden = false;
   for (const [select, campo, input] of [["longos", "longosCampo", "capitulosLongos"], ["curtos", "curtosCampo", "capitulosCurtos"]]) {
     form.elements[select].addEventListener("change", () => {
       const mostrar = form.elements[select].value === "sim";
