@@ -75,6 +75,61 @@ export function gerarLeituraLunar(subId, dados) {
   const capitulosCurtos = dados.temCapitulosCurtos ? dados.capitulosCurtos : "Não";
 
   const modelos = {
+    A10: `━─────── • 𝐒𝐔𝐁 𝐀-10 • ───────━
+🌙🪽 LEITURA LUNAR
+
+🌋 Nome da Obra: ${dados.obra}
+🪽 Autor: ${dados.autor}
+🔥 User: ${dados.user}
+🔗 Link: ${dados.link}
+
+🌙 Prólogo com mais de 1.000 palavras? ${prologo}
+🌋 Capítulos com mais de 4.100 palavras? ${capitulos}
+🪶 Capítulos com 500 palavras ou menos? ${capitulosCurtos}
+
+━─────── • 𝐏𝐫𝐨𝐣. 𝐋𝐮𝐧𝐚𝐫 • ───────━`,
+    A13: `∘₊✧──────── ☾ ────────✧₊∘
+𓆩❦𓆪 𝐋𝐔𝐀𝐑 𝐏𝐑𝐎𝐅𝐀𝐍𝐎 • 𝐀-𝟏𝟑 𓆩❦𓆪
+✦ 𝐋𝐄𝐈𝐓𝐔𝐑𝐀 𝐋𝐔𝐍𝐀𝐑 ✦
+∘₊✧──────── ☾ ────────✧₊∘
+
+𓉸 𝕹𝖔𝖒𝖊 𝖉𝖆 𝕺𝖇𝖗𝖆: ${dados.obra}
+❦ 𝕬𝖚𝖙𝖔𝖗: ${dados.autor}
+☯️︎ 𝖀𝖘𝖊𝖗: ${dados.user}
+✧ 𝕷𝖎𝖓𝖐: ${dados.link}
+
+☾ Prólogo com mais de 1.000 palavras? ${prologo}
+✦ Capítulos com mais de 4.100 palavras? ${capitulos}
+❦ Capítulos com 500 palavras ou menos? ${capitulosCurtos}
+
+∘₊✧──── 𝐏𝐑𝐎𝐉. 𝐋𝐔𝐍𝐀𝐑 ────✧₊∘`,
+    A15: `🌸 ⋆｡˚♡ ──────────── ♡˚｡⋆ 🌸
+🌙 LEITURA LUNAR 🌙
+
+🌸 Nome da Obra: ${dados.obra}
+🩷 Autor: ${dados.autor}
+💐 User: ${dados.user}
+🔗 Link: ${dados.link}
+
+🌸 Prólogo com mais de 1.000 palavras? ${prologo}
+🩷 Capítulos com mais de 4.100 palavras? ${capitulos}
+💗 Capítulos com 500 palavras ou menos? ${capitulosCurtos}
+
+🌸 ⋆｡˚♡ ──────────── ♡˚｡⋆ 🌸`,
+    A18: `｡･ﾟﾟ･　☾︎　🪷　✧　🌙　✧　🪷　☽︎　･ﾟﾟ･｡
+🌙 LEITURA LUNAR 🌙
+· · ───── · 🦋  · ───── · ·
+
+📖 Nome da Obra: ${dados.obra}
+🪷 Autor: ${dados.autor}
+🤍 User: ${dados.user}
+🔗 Link: ${dados.link}
+
+🌙 Prólogo com mais de 1.000 palavras? ${prologo}
+🪷 Capítulos com mais de 4.100 palavras? ${capitulos}
+🦋 Capítulos com 500 palavras ou menos? ${capitulosCurtos}
+
+🪷🪷🪷🪷🪷🪷🪷🪷🪷🪷🪷🪷🪷🪷🪷`,
     A1: `🏮🔥 Cʜᴀᴍᴀ ᴇᴛᴇʀɴᴀ 🅐 ❶ 🐦‍🔥🍁
                🌙 Leitura Lunar
 
@@ -94,16 +149,15 @@ export function gerarLeituraLunar(subId, dados) {
 🔶🔶🔶🔶🔶🔶🔶🔶🔶🔶🔶🔶🔶🔶🔶`,
     A2: `🐉✨🧙‍♀️ ⋆｡˚✦ ─ ⭒ ─ ✦˚｡⋆ 🏰✨🧚‍♀️
 
-⤷✨🧚‍♀️  CHUVA DE ESTRELAS ˎˊ˗
+⤷🌙🧚‍♀️  LEITURA LUNAR ˎˊ˗
 
 📖Nome da Obra: ${dados.obra}
 👤 Autor: ${dados.autor}
 🧙‍♀️ User: ${dados.user}
 🔗 Link: ${dados.link}
-📜 Número de Capítulos: ${dados.numeroCapitulos}
-
-👁️  PRAZO: Sábado - Dia ${prazo} às 12h
-📖 Enviar o vídeo ou os prints para o ADM Duda: +55 35 9868-4945
+📜 Prólogo com mais de 1.000 palavras? ${prologo}
+🐉 Capítulos com mais de 4.100 palavras? ${capitulos}
+🧚‍♀️ Capítulos com 500 palavras ou menos? ${capitulosCurtos}
 
 🐉✨🧙‍♀️ ⋆｡˚✦ ─ ⭒ ─ ✦˚｡⋆ 🏰✨🧚‍♀️`,
     A6: `𖤐𖤐𖤐𖤐𖤐𖤐𖤐𖤐𖤐𖤐𖤐𖤐𖤐𖤐𖤐𖤐
