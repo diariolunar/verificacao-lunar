@@ -1,36 +1,6 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    function estaLogado() { return request.auth != null; }
-    function subPermitido(sub) { return sub in ['A1', 'A2', 'A6', 'A7', 'A10', 'A13', 'A15', 'A18', 'PORTAL']; }
-    function texto(v, max) { return v is string && v.size() > 0 && v.size() <= max; }
-    match /{document=**} { allow read, write: if estaLogado(); }
-    match /v2_subs/{sub}/membros/{id} {
-      allow create: if subPermitido(sub)
-        && request.resource.data.keys().hasOnly(['nome','user','semana','gatilhos','ativo','criadoEm','atualizadoEm'])
-        && texto(request.resource.data.nome, 200) && texto(request.resource.data.user, 200)
-        && request.resource.data.gatilhos is string && request.resource.data.gatilhos.size() <= 2000
-        && request.resource.data.semana == 0 && request.resource.data.ativo == true
-        && request.resource.data.criadoEm is string && request.resource.data.atualizadoEm is string
-        && existsAfter(/databases/$(database)/documents/v2_subs/$(sub)/obras/$(id))
-        && getAfter(/databases/$(database)/documents/v2_subs/$(sub)/obras/$(id)).data.membroId == id;
-    }
-    match /v2_subs/{sub}/obras/{id} {
-      allow create: if subPermitido(sub)
-        && request.resource.data.keys().hasOnly(['titulo','link','membroId','isPoesia','capitulosMais4100','capitulosMenos500','prologoMais1000','observacoes','alternativaTitulo','alternativaLink','alternativaIsPoesia','alternativaCapitulosMais4100','alternativaCapitulosMenos500','alternativaPrologoMais1000','alternativaObservacoes','criadoEm','atualizadoEm'])
-        && texto(request.resource.data.titulo, 300) && texto(request.resource.data.link, 2000)
-        && request.resource.data.membroId == id && request.resource.data.prologoMais1000 is bool
-        && request.resource.data.isPoesia == false && request.resource.data.alternativaIsPoesia == false
-        && request.resource.data.alternativaPrologoMais1000 == false
-        && request.resource.data.capitulosMais4100 is string && request.resource.data.capitulosMais4100.size() <= 1000
-        && request.resource.data.capitulosMenos500 is string && request.resource.data.capitulosMenos500.size() <= 1000
-        && request.resource.data.observacoes is string && request.resource.data.observacoes.size() <= 2000
-        && request.resource.data.alternativaTitulo == '' && request.resource.data.alternativaLink == ''
-        && request.resource.data.alternativaCapitulosMais4100 == '' && request.resource.data.alternativaCapitulosMenos500 == ''
-        && request.resource.data.alternativaObservacoes == ''
-        && request.resource.data.criadoEm is string && request.resource.data.atualizadoEm is string
-        && !exists(/databases/$(database)/documents/v2_subs/$(sub)/membros/$(id))
-        && existsAfter(/databases/$(database)/documents/v2_subs/$(sub)/membros/$(id));
-    }
+    match /{document=**} { allow read, write: if request.auth != null; }
   }
 }

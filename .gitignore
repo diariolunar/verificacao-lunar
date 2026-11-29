@@ -3,3 +3,7 @@
 android/build/
 dist-apk/
 *.keystore
+
+.vercel
+.env*
+node_modules/

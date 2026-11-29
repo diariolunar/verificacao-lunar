@@ -1,0 +1,7 @@
+node_modules
+.env*
+scripts
+android
+dist-apk
+assets/banners/*.png
+!assets/banners/*-v2.png
