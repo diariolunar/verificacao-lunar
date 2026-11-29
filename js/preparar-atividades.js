@@ -6,11 +6,17 @@ import {
 } from "./utils.js";
 
 import {
-  buscarPreparacaoAtividade,
+  buscarPreparacaoAtividade, podeEditarPreparacao,
   salvarPreparacaoAtividade
 } from "./data.js";
 
-const SUBS_SUPORTADOS = new Set(["A1", "A6", "A7", "A17"]);
+function somenteExportar(subId, dados, titulo, gerar) {
+  if (podeEditarPreparacao(subId)) return false;
+  const view = document.getElementById("view");
+  view.innerHTML = `<section class="card"><h3>${titulo}</h3><p>${dados ? escapeHTML(dados.obra || "") : "Nenhuma preparação salva pelo A-6 ou A-7."}</p><button class="btn" type="button" ${dados ? "" : "disabled"}>Exportar</button></section>`;
+  view.querySelector("button").onclick = () => abrirExportacao(titulo, gerar(subId, dados));
+  return true;
+}
 
 function campoTexto(id, label, tipo = "text", atributos = "") {
   return `
@@ -146,7 +152,7 @@ e que cada obra encontre seu caminho nas 𝐌𝐚𝐫𝐠𝐞𝐧𝐬 𝐝𝐞 �
 ⚔️✦━━━━━━━━━━━━━━━━━━━━━━━━━━━━━✦⚔️`
   };
 
-  return modelos[subId];
+  return modelos[subId] ?? `🌙 Leitura Lunar • ${subId}\n\nObra: ${dados.obra}\nAutor(a): ${dados.autor}\nUser: ${dados.user}\nLink: ${dados.link}\n\nPrólogo com mais de 1.000 palavras? ${prologo}\nCapítulos com mais de 4.100 palavras: ${capitulos}\nCapítulos com menos de 500 palavras: ${capitulosCurtos}`;
 }
 
 export function formatarDataCurta(dataISO) {
@@ -227,13 +233,13 @@ e que cada obra encontre seu caminho nas 𝐌𝐚𝐫𝐠𝐞𝐧𝐬 𝐝𝐞 �
 ⚔️✦━━━━━━━━━━━━━━━━━━━━━━━━━━━━━✦⚔️`
   };
 
-  return modelos[subId];
+  return modelos[subId] ?? `✨ Chuva de Estrelas • ${subId}\n\nObra: ${dados.obra}\nAutor(a): ${dados.autor}\nUser: ${dados.user}\nLink: ${dados.link}\nNúmero de capítulos: ${dados.numeroCapitulos}\n\nPRAZO: Sábado - Dia ${prazo} às 12h\nEnviar o vídeo ou os prints para a ADM Duda: +55 35 9868-4945`;
 }
 
 function garantirSubSuportado(state) {
   const subId = String(state.subId || "").toUpperCase();
 
-  if (!SUBS_SUPORTADOS.has(subId)) {
+  if (!subId) {
     throw new Error("Preparação semanal indisponível para este sub.");
   }
 
@@ -257,6 +263,8 @@ export async function renderPrepararLeituraLunarPage(context) {
   const buscarPreparacao = context.buscarPreparacaoAtividade || buscarPreparacaoAtividade;
   const salvarPreparacao = context.salvarPreparacaoAtividade || salvarPreparacaoAtividade;
   const dadosSalvos = await buscarPreparacao(subId, "leituraLunar");
+  if (!podeEditarPreparacao(subId)) setSubtitle("Exportar Leitura Lunar");
+  if (somenteExportar(subId, dadosSalvos, "Leitura Lunar", gerarLeituraLunar)) return;
 
   setSubtitle("Prepare e exporte a Leitura Lunar no padrão do sub.");
 
@@ -396,6 +404,8 @@ export async function renderPrepararChuvaEstrelasPage(context) {
   const buscarPreparacao = context.buscarPreparacaoAtividade || buscarPreparacaoAtividade;
   const salvarPreparacao = context.salvarPreparacaoAtividade || salvarPreparacaoAtividade;
   const dadosSalvos = await buscarPreparacao(subId, "chuvaEstrelas");
+  if (!podeEditarPreparacao(subId)) setSubtitle("Exportar Chuva de Estrelas");
+  if (somenteExportar(subId, dadosSalvos, "Chuva de Estrelas", gerarChuvaEstrelas)) return;
 
   setSubtitle("Prepare e exporte a Chuva de Estrelas no padrão do sub.");
 

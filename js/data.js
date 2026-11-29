@@ -44,7 +44,7 @@ function verificacaoSemanalDoc(subId) {
   return doc(db, COLLECTION_ROOT, subId, "config", "verificacaoSemanal");
 }
 
-const SUBS_COM_PREPARACAO_COMPARTILHADA = ["A1", "A6", "A7", "A17"];
+export const podeEditarPreparacao = subId => subId === "A6" || subId === "A7";
 
 function preparacaoAtividadeLegadaDoc(subId, atividade) {
   return doc(db, COLLECTION_ROOT, subId, "config", `preparacao_${atividade}`);
@@ -643,6 +643,7 @@ export async function buscarPreparacaoAtividade(subId, atividade) {
   const compartilhada = await getDoc(preparacaoAtividadeCompartilhadaDoc(atividade));
 
   if (compartilhada.exists()) return compartilhada.data();
+  if (!podeEditarPreparacao(subId)) return null;
 
   // Preserva o que ja estava salvo no sub aberto e o torna a base compartilhada.
   const legada = await getDoc(preparacaoAtividadeLegadaDoc(subId, atividade));
@@ -652,7 +653,6 @@ export async function buscarPreparacaoAtividade(subId, atividade) {
 
     await setDoc(preparacaoAtividadeCompartilhadaDoc(atividade), {
       ...dados,
-      compartilhadaEntreSubs: SUBS_COM_PREPARACAO_COMPARTILHADA,
       migradaDoSub: subId,
       atualizadoEm: dados.atualizadoEm || getTodayISO()
     });
@@ -664,9 +664,9 @@ export async function buscarPreparacaoAtividade(subId, atividade) {
 }
 
 export async function salvarPreparacaoAtividade(subId, atividade, dados) {
+  if (!podeEditarPreparacao(subId)) throw new Error("Edição disponível apenas no A-6 e A-7.");
   await setDoc(preparacaoAtividadeCompartilhadaDoc(atividade), {
     ...dados,
-    compartilhadaEntreSubs: SUBS_COM_PREPARACAO_COMPARTILHADA,
     salvaNoSub: subId,
     atualizadoEm: getTodayISO()
   });
