@@ -47,7 +47,7 @@ export const MODELOS_SUB = {
   lamina: "Luar de Prata"
 };
 
-export const SUBS_OFICIAIS = ["A1", "A2", "A3", "A6", "A7", "A10", "A15", "A17", "PORTAL"];
+export const SUBS_OFICIAIS = ["A1", "A2", "A6", "A7", "A10", "A15", "A17", "PORTAL"];
 
 export const DEFAULT_MODELOS = {
   chama: {
@@ -846,19 +846,6 @@ export const DEFAULT_SUBS = {
     ativo: true,
     icone: "🧚‍♀️",
     modelos: DEFAULT_MODELOS.pagina
-  },
-
-  A3: {
-    id: "A3",
-    nome: "Entre Nós",
-    botao: "🌈 🤍 A-3 • Entre Nós",
-    subtitulo: "Sub Lunar A-3",
-    cor: "#ec4899",
-    modelo: "entreNos",
-    obrasPorDia: 2,
-    ativo: true,
-    icone: "🌈",
-    modelos: DEFAULT_MODELOS.entreNos
   },
 
   A6: {
