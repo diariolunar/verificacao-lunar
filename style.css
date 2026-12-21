@@ -641,6 +641,10 @@ textarea[readonly] {
   max-width: 100%;
 }
 
+.item-card[hidden] {
+  display: none;
+}
+
 .item-card {
   width: 100%;
   min-width: 0;

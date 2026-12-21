@@ -3,6 +3,7 @@ import {
   listarObras,
   criarObra,
   atualizarObra,
+  atualizarOcultacaoObra,
   excluirObra
 } from "./data.js";
 
@@ -56,9 +57,23 @@ export async function renderObrasPage(context) {
 
   const membrosMap = new Map(membros.map(membro => [membro.id, membro]));
   const membrosAtivos = membros.filter(membroAtivo);
+  const abaSalva = sessionStorage.getItem("verificacao_lunar_obras_aba");
+  const abaAtual = ["ativos", "desativados", "ocultos"].includes(abaSalva) ? abaSalva : "ativos";
+  const busca = sessionStorage.getItem("verificacao_lunar_obras_busca") || "";
+  const abas = {
+    ativos: obras.filter(obra => membroAtivo(membrosMap.get(obra.membroId)) && !obra.oculto),
+    desativados: obras.filter(obra => !membroAtivo(membrosMap.get(obra.membroId))),
+    ocultos: obras.filter(obra => membroAtivo(membrosMap.get(obra.membroId)) && obra.oculto)
+  };
+  const obrasExibidas = abas[abaAtual].filter(obra => {
+    const membro = membrosMap.get(obra.membroId);
+    return [obra.titulo, obra.link, membro?.nome, membro?.user].some(valor =>
+      String(valor || "").toLocaleLowerCase("pt-BR").includes(busca.toLocaleLowerCase("pt-BR"))
+    );
+  });
 
-  const listaHTML = obras.length
-    ? obras.map(obra => {
+  const listaHTML = obrasExibidas.length
+    ? obrasExibidas.map(obra => {
       const membro = membrosMap.get(obra.membroId);
 
       return `
@@ -85,6 +100,7 @@ export async function renderObrasPage(context) {
 
           <div class="item-actions">
             <button class="btn secondary" type="button" data-editar-obra="${obra.id}">Editar</button>
+            <button class="btn secondary" type="button" data-ocultar-obra="${obra.id}">${obra.oculto ? "Mostrar" : "Ocultar"}</button>
             <button class="btn danger" type="button" data-excluir-obra="${obra.id}">Excluir</button>
           </div>
         </article>
@@ -92,7 +108,7 @@ export async function renderObrasPage(context) {
     }).join("")
     : `
       <div class="empty-state">
-        Nenhuma obra cadastrada ainda.
+        Nenhuma obra encontrada.
       </div>
     `;
 
@@ -113,11 +129,41 @@ export async function renderObrasPage(context) {
         </div>
       `}
 
+      <div class="tabs">
+        <button class="tab-button ${abaAtual === "ativos" ? "active" : ""}" type="button" data-aba-obras="ativos">Ativo (${abas.ativos.length})</button>
+        <button class="tab-button ${abaAtual === "desativados" ? "active" : ""}" type="button" data-aba-obras="desativados">Desativado (${abas.desativados.length})</button>
+        <button class="tab-button ${abaAtual === "ocultos" ? "active" : ""}" type="button" data-aba-obras="ocultos">Oculto (${abas.ocultos.length})</button>
+      </div>
+      <div class="form-row"><label for="buscaObras">Buscar obras</label><input id="buscaObras" type="search" placeholder="Obra, autor, user ou link" value="${escapeHTML(busca)}"></div>
+
       <div class="item-list">
         ${listaHTML}
       </div>
     </section>
   `;
+
+  document.querySelectorAll("[data-aba-obras]").forEach(button => button.addEventListener("click", async () => {
+    sessionStorage.setItem("verificacao_lunar_obras_aba", button.dataset.abaObras);
+    await refresh();
+  }));
+  document.getElementById("buscaObras").addEventListener("input", event => {
+    sessionStorage.setItem("verificacao_lunar_obras_busca", event.target.value);
+    const termo = event.target.value.toLocaleLowerCase("pt-BR");
+    document.querySelectorAll(".item-list .item-card").forEach(card => {
+      card.hidden = !card.textContent.toLocaleLowerCase("pt-BR").includes(termo);
+    });
+  });
+  document.querySelectorAll("[data-ocultar-obra]").forEach(button => button.addEventListener("click", async () => {
+    const obra = obras.find(item => item.id === button.dataset.ocultarObra);
+    try {
+      await atualizarOcultacaoObra(state.subId, obra.id, !obra.oculto);
+      mostrarToast(obra.oculto ? "Obra visível novamente." : "Obra ocultada.");
+      await refresh();
+    } catch (error) {
+      console.error(error);
+      mostrarToast("Não foi possível alterar a visibilidade da obra.");
+    }
+  }));
 
   document.getElementById("novaObraButton")?.addEventListener("click", () => {
     abrirFormularioObra({
@@ -391,6 +437,7 @@ function abrirFormularioObra({ state, refresh, membros, obra }) {
     const temObraAlternativa = document.getElementById("temObraAlternativa")?.checked || false;
 
     const dados = {
+      oculto: obra?.oculto === true,
       titulo: document.getElementById("tituloObra")?.value.trim(),
       membroId: document.getElementById("membroObra")?.value,
       link: document.getElementById("linkObra")?.value.trim(),

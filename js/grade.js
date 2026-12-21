@@ -34,7 +34,7 @@ export async function renderGradePage(context) {
   ]);
   const membrosAtivos = membros.filter(membroAtivo);
   const idsMembrosAtivos = new Set(membrosAtivos.map(membro => membro.id));
-  const obrasDisponiveis = obras.filter(obra => idsMembrosAtivos.has(obra.membroId));
+  const obrasDisponiveis = obras.filter(obra => idsMembrosAtivos.has(obra.membroId) && !obra.oculto);
 
   if (!membrosAtivos.length || !obrasDisponiveis.length) {
     view.innerHTML = `

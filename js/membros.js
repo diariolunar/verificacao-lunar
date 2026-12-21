@@ -39,9 +39,15 @@ export async function renderMembrosPage(context) {
   const membrosAtivos = membros.filter(membroAtivo);
   const membrosDesativados = membros.filter(membro => !membroAtivo(membro));
   const membrosExibidos = abaAtual === "desativados" ? membrosDesativados : membrosAtivos;
+  const busca = sessionStorage.getItem("verificacao_lunar_membros_busca") || "";
+  const membrosFiltrados = membrosExibidos.filter(membro =>
+    [membro.nome, membro.user].some(valor =>
+      String(valor || "").toLocaleLowerCase("pt-BR").includes(busca.toLocaleLowerCase("pt-BR"))
+    )
+  );
 
-  const listaHTML = membrosExibidos.length
-    ? membrosExibidos.map(membro => `
+  const listaHTML = membrosFiltrados.length
+    ? membrosFiltrados.map(membro => `
       <article class="item-card">
         <div>
           <h4>${escapeHTML(membro.nome || "")}</h4>
@@ -88,11 +94,19 @@ export async function renderMembrosPage(context) {
         </button>
       </div>
 
+      <div class="form-row"><label for="buscaMembros">Buscar membros</label><input id="buscaMembros" type="search" placeholder="Nome ou user" value="${escapeHTML(busca)}"></div>
       <div class="item-list">
         ${listaHTML}
       </div>
     </section>
   `;
+  document.getElementById("buscaMembros").addEventListener("input", event => {
+    sessionStorage.setItem("verificacao_lunar_membros_busca", event.target.value);
+    const termo = event.target.value.toLocaleLowerCase("pt-BR");
+    document.querySelectorAll(".item-list .item-card").forEach(card => {
+      card.hidden = !card.textContent.toLocaleLowerCase("pt-BR").includes(termo);
+    });
+  });
 
   document.getElementById("novoMembroButton")?.addEventListener("click", () => {
     abrirFormularioMembro({

@@ -521,7 +521,7 @@ export async function renderVerificacoesPage(context) {
   ]);
   const membrosAtivos = membros.filter(membroAtivo);
   const idsMembrosAtivos = new Set(membrosAtivos.map(membro => membro.id));
-  const obrasAtivas = obras.filter(obra => idsMembrosAtivos.has(obra.membroId));
+  const obrasAtivas = obras.filter(obra => idsMembrosAtivos.has(obra.membroId) && !obra.oculto);
 
   const diaAtual = localStorage.getItem(`verificacao_lunar_dia_${state.subId}`) || DIAS_SEMANA[0];
   const verificacaoSalva = await buscarVerificacaoDia(state.subId, diaAtual);

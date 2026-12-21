@@ -123,6 +123,7 @@ async function excluirDadosDoSub(subId) {
 
 function normalizarObra(dados) {
   return {
+    oculto: Boolean(dados.oculto),
     titulo: dados.titulo || "",
     link: dados.link || "",
     membroId: dados.membroId || "",
@@ -550,6 +551,11 @@ export async function atualizarObra(subId, obraId, dados) {
     ...obra,
     atualizadoEm: getTodayISO()
   });
+}
+
+export async function atualizarOcultacaoObra(subId, obraId, oculto) {
+  const ref = doc(db, COLLECTION_ROOT, subId, "obras", obraId);
+  await updateDoc(ref, { oculto: Boolean(oculto), atualizadoEm: getTodayISO() });
 }
 
 export async function excluirObra(subId, obraId) {
