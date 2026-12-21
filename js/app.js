@@ -384,34 +384,34 @@ function renderAppShell() {
           </div>
         </div>
 
-        <div class="sidebar-section-title">Gestão</div>
+        <div class="sidebar-scroll">
+          <div class="sidebar-section-title">Gestão</div>
+          <nav class="nav-list">
+            ${navButton(ROTAS.DASHBOARD, "🏠", "Início")}
+            ${navButton(ROTAS.MEMBROS, "👥", "Membros")}
+            ${navButton(ROTAS.OBRAS, "📚", "Obras")}
+            ${navButton(ROTAS.GRADE, "📅", "Grade Semanal")}
+            ${navButton(ROTAS.VERIFICACOES, "📜", "Verificações")}
+            ${navButton(ROTAS.FICHA, "👁️", "Visualizar Ficha")}
+          </nav>
+          <details class="sidebar-more" ${[ROTAS.IMPORTAR_FICHA, ROTAS.PREPARAR_LEITURA_LUNAR, ROTAS.PREPARAR_CHUVA_ESTRELAS, ROTAS.PONTUACAO].includes(state.rota) ? "open" : ""}>
+            <summary>Mais ferramentas</summary>
+            <nav class="nav-list">
+              ${externalNavButton(CONFERIR_OBRAS_URL, "🔎", "Conferir Obras")}
+              ${navButton(ROTAS.IMPORTAR_FICHA, "📥", "Importar Ficha")}
+              ${navButton(ROTAS.PREPARAR_LEITURA_LUNAR, "🌙", "Preparar L. Lunar")}
+              ${navButton(ROTAS.PREPARAR_CHUVA_ESTRELAS, "✨", "Preparar C. Estrelas")}
+              ${navButton(ROTAS.PONTUACAO, "🏆", "Pontuação")}
+              <button class="nav-button" type="button" id="resetFichaSidebarButton">
+                <span>🧹</span><span>Resetar Ficha da Semana</span>
+              </button>
+            </nav>
+          </details>
+        </div>
 
-        <nav class="nav-list">
-          ${navButton(ROTAS.DASHBOARD, "🏠", "Início")}
-          ${navButton(ROTAS.MEMBROS, "👥", "Membros")}
-          ${navButton(ROTAS.OBRAS, "📚", "Obras")}
-          ${externalNavButton(CONFERIR_OBRAS_URL, "🔎", "Conferir Obras")}
-          ${navButton(ROTAS.IMPORTAR_FICHA, "📥", "Importar Ficha")}
-          ${
-            subTemPreparacaoSemanal()
-              ? `${navButton(ROTAS.PREPARAR_LEITURA_LUNAR, "🌙", "Preparar L. Lunar")}
-                 ${navButton(ROTAS.PREPARAR_CHUVA_ESTRELAS, "✨", "Preparar C. Estrelas")}`
-              : ""
-          }
-          ${navButton(ROTAS.GRADE, "📅", "Grade Semanal")}
-          ${navButton(ROTAS.VERIFICACOES, "📜", "Verificações")}
-          ${navButton(ROTAS.FICHA, "👁️", "Visualizar Ficha")}
-          ${navButton(ROTAS.PONTUACAO, "🏆", "Pontuação")}
-
-          <button class="nav-button" type="button" id="resetFichaSidebarButton">
-            <span>🧹</span>
-            <span>Resetar Ficha da Semana</span>
-          </button>
-        </nav>
-
-        <div class="sidebar-section-title">Sistema</div>
-
-        <div class="nav-list">
+        <div class="sidebar-system">
+          <div class="sidebar-section-title">Sistema</div>
+          <div class="nav-list">
           ${navButton(ROTAS.SUBS, "⚙️", "Subs")}
           
           <button class="nav-button" type="button" id="trocarSubButton">
@@ -423,6 +423,7 @@ function renderAppShell() {
             <span>🚪</span>
             <span>Sair</span>
           </button>
+          </div>
         </div>
       </aside>
 
