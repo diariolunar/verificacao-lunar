@@ -12,6 +12,7 @@ import {
   criarSubsPadraoSeNecessario,
   listarSubs,
   buscarSub,
+  atualizarPausaSub,
   garantirSub,
   limparVerificacoesDaSemana
 } from "./data.js";
@@ -380,7 +381,7 @@ function renderAppShell() {
           <div class="brand-icon">🌙</div>
           <div>
             <h1>Verificação Lunar</h1>
-            <p>V2 • ${escapeHTML(sub.nome || sub.botao || sub.id)}</p>
+            <p>V2 • ${escapeHTML(sub.nome || sub.botao || sub.id)}${sub.pausado ? " • Pausado" : ""}</p>
           </div>
         </div>
 
@@ -413,6 +414,11 @@ function renderAppShell() {
           <button class="nav-button" type="button" id="trocarSubButton">
             <span>🔁</span>
             <span>Trocar Sub</span>
+          </button>
+
+          <button class="nav-button" type="button" id="pausarSubButton">
+            <span>${sub.pausado ? "▶️" : "⏸️"}</span>
+            <span>${sub.pausado ? "Despausar Sub" : "Pausar Sub"}</span>
           </button>
 
           <button class="nav-button danger" type="button" id="logoutButton">
@@ -474,6 +480,23 @@ function bindShellEvents() {
   });
 
   document.getElementById("logoutButton")?.addEventListener("click", logout);
+  document.getElementById("pausarSubButton")?.addEventListener("click", async event => {
+    const subId = state.subId;
+    const pausado = !state.subConfig?.pausado;
+    const button = event.currentTarget;
+    button.disabled = true;
+
+    try {
+      await atualizarPausaSub(subId, pausado);
+      state.subConfig = { ...state.subConfig, pausado };
+      state.subs = state.subs.map(sub => sub.id === subId ? { ...sub, pausado } : sub);
+      renderAppShell();
+      mostrarToast(pausado ? "Sub pausado. As semanas não serão acrescentadas." : "Sub despausado.");
+    } catch (error) {
+      button.disabled = false;
+      mostrarToast(error.message || "Não foi possível alterar a pausa do sub.");
+    }
+  });
   document.getElementById("mobileMenuButton")?.addEventListener("click", alternarMenuMobile);
   document.getElementById("mobileBackdrop")?.addEventListener("click", fecharMenuMobile);
   document.getElementById("resetFichaSidebarButton")?.addEventListener("click", resetarFichaDaSemana);

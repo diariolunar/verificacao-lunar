@@ -320,6 +320,13 @@ export async function buscarSub(subId) {
   };
 }
 
+export async function atualizarPausaSub(subId, pausado) {
+  await updateDoc(subDoc(normalizarSubId(subId)), {
+    pausado: Boolean(pausado),
+    atualizadoEm: getTodayISO()
+  });
+}
+
 export async function salvarSub(sub) {
   const id = normalizarSubId(sub.id);
   const modelo = sub.modelo || "chama";

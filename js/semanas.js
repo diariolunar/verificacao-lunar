@@ -41,6 +41,8 @@ export async function atualizarSemanasGeralSeDomingo() {
   let totalSubsAtualizados = 0;
 
   for (const sub of subs) {
+    if (sub.pausado === true || sub.ativo === false) continue;
+
     const membros = (await listarMembros(sub.id)).filter(membroAtivo);
 
     if (!membros.length) continue;
