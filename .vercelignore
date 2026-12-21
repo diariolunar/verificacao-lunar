@@ -5,3 +5,4 @@ android
 dist-apk
 assets/banners/*.png
 !assets/banners/*-v2.png
+!assets/banners/a17-v3.png
