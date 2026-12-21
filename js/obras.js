@@ -14,6 +14,7 @@ import {
   mostrarToast,
   confirmarAcao
 } from "./utils.js";
+import { carregarImagensWattpad } from "./wattpad-imagens.js";
 
 function membroAtivo(membro) {
   return membro?.ativo !== false;
@@ -78,6 +79,7 @@ export async function renderObrasPage(context) {
 
       return `
         <article class="item-card">
+          <img class="wattpad-cover" alt="" hidden data-wattpad-tipo="obra" data-wattpad-url="${escapeHTML(obra.link || "")}" />
           <div>
             <h4>${escapeHTML(obra.titulo || "")}</h4>
             <p>Autor: ${escapeHTML(membro?.nome || "Membro nao encontrado")} ${membro?.user ? `- ${escapeHTML(membro.user)}` : ""}</p>
@@ -141,6 +143,7 @@ export async function renderObrasPage(context) {
       </div>
     </section>
   `;
+  carregarImagensWattpad(view);
 
   document.querySelectorAll("[data-aba-obras]").forEach(button => button.addEventListener("click", async () => {
     sessionStorage.setItem("verificacao_lunar_obras_aba", button.dataset.abaObras);

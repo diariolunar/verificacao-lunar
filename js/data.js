@@ -454,6 +454,7 @@ export async function criarMembro(subId, dados) {
   const ref = await addDoc(membrosCollection(subId), {
     nome: dados.nome || "",
     user: dados.user || "",
+    perfilWattpad: dados.perfilWattpad || "",
     semana: Number(dados.semana || 0),
     gatilhos: dados.gatilhos || "",
     ativo: dados.ativo !== false,
@@ -470,6 +471,7 @@ export async function atualizarMembro(subId, membroId, dados) {
   await updateDoc(ref, {
     nome: dados.nome || "",
     user: dados.user || "",
+    perfilWattpad: dados.perfilWattpad || "",
     semana: Number(dados.semana || 0),
     gatilhos: dados.gatilhos || "",
     ativo: dados.ativo !== false,

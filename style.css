@@ -1592,3 +1592,35 @@ textarea:focus { box-shadow: 0 0 0 2px var(--accent-soft); }
     flex: 1 1 110px;
   }
 }
+
+.wattpad-avatar,
+.wattpad-cover {
+  display: block;
+  flex: none;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+}
+.wattpad-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+}
+.wattpad-cover {
+  width: 58px;
+  height: 84px;
+  border-radius: 5px;
+}
+.wattpad-avatar[hidden],
+.wattpad-cover[hidden] { display: none; }
+@media (max-width: 768px) {
+  .item-card:has(> .wattpad-avatar),
+  .item-card:has(> .wattpad-cover) {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .item-card > .wattpad-avatar,
+  .item-card > .wattpad-cover { grid-column: 1; grid-row: 1; }
+  .item-card > .wattpad-avatar + div,
+  .item-card > .wattpad-cover + div { grid-column: 2; grid-row: 1; }
+  .item-card > .item-actions { grid-column: 1 / -1; }
+}

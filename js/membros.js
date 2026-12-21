@@ -13,6 +13,7 @@ import {
   mostrarToast,
   confirmarAcao
 } from "./utils.js";
+import { carregarImagensWattpad, perfilDoMembro } from "./wattpad-imagens.js";
 
 function membroAtivo(membro) {
   return membro?.ativo !== false;
@@ -49,6 +50,7 @@ export async function renderMembrosPage(context) {
   const listaHTML = membrosFiltrados.length
     ? membrosFiltrados.map(membro => `
       <article class="item-card">
+        <img class="wattpad-avatar" alt="" hidden data-wattpad-tipo="perfil" data-wattpad-url="${escapeHTML(perfilDoMembro(membro))}" />
         <div>
           <h4>${escapeHTML(membro.nome || "")}</h4>
           <p>User: ${escapeHTML(membro.user || "")}</p>
@@ -100,6 +102,7 @@ export async function renderMembrosPage(context) {
       </div>
     </section>
   `;
+  carregarImagensWattpad(view);
   document.getElementById("buscaMembros").addEventListener("input", event => {
     sessionStorage.setItem("verificacao_lunar_membros_busca", event.target.value);
     const termo = event.target.value.toLocaleLowerCase("pt-BR");
@@ -220,6 +223,11 @@ function abrirFormularioMembro({ state, refresh, membro }) {
       </div>
 
       <div class="form-row">
+        <label for="perfilWattpadMembro">Link do perfil do Wattpad</label>
+        <input id="perfilWattpadMembro" type="url" placeholder="https://www.wattpad.com/user/SeuUser" value="${escapeHTML(membro?.perfilWattpad || "")}" />
+      </div>
+
+      <div class="form-row">
         <label for="semanaMembro">Semana atual</label>
         <input
           id="semanaMembro"
@@ -265,15 +273,21 @@ function abrirFormularioMembro({ state, refresh, membro }) {
     const user = document.getElementById("userMembro")?.value.trim();
     const semana = Number(document.getElementById("semanaMembro")?.value || 0);
     const gatilhos = document.getElementById("gatilhosMembro")?.value.trim();
+    const perfilWattpad = document.getElementById("perfilWattpadMembro")?.value.trim();
 
     if (!nome || !user) {
       mostrarToast("Preencha nome e user do membro.");
+      return;
+    }
+    if (perfilWattpad && !/^https:\/\/(?:www\.|m\.)?wattpad\.com\/user\/[a-z0-9_.-]+\/?(?:\?.*)?$/i.test(perfilWattpad)) {
+      mostrarToast("Informe um link válido de perfil do Wattpad.");
       return;
     }
 
     const dados = {
       nome,
       user,
+      perfilWattpad,
       semana,
       gatilhos,
       ativo: membro?.ativo !== false
