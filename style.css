@@ -1798,7 +1798,7 @@ textarea { border-radius: 10px; }
 }
 
 .grade-native-select { display: none !important; }
-.grade-picker { min-width: 0; }
+.grade-picker { position: relative; min-width: 0; }
 .grade-picker-trigger {
   width: 100%;
   min-height: 44px;
@@ -1824,16 +1824,42 @@ textarea { border-radius: 10px; }
   outline-offset: 2px;
 }
 .grade-picker-list {
+  position: absolute;
+  top: calc(100% + 5px);
+  right: 0;
+  left: 0;
+  z-index: 30;
   max-height: 260px;
   overflow-y: auto;
-  margin-top: 5px;
+  margin-top: 0;
   padding: 5px;
   border: 1px solid var(--border);
   border-radius: 10px;
   background: #21172f;
   box-shadow: var(--shadow);
 }
+.grade-picker-list.open-up {
+  top: auto;
+  bottom: calc(100% + 5px);
+}
 .grade-picker-list[hidden] { display: none; }
+.grade-day:has(.grade-picker-list:not([hidden])) {
+  position: relative;
+  z-index: 20;
+}
+.grade-slot:has(.grade-picker-list:not([hidden])) {
+  position: relative;
+  z-index: 21;
+}
+.app-shell:has(.grade-picker),
+.main-area:has(.grade-picker),
+.content:has(.grade-picker),
+#root:has(.grade-picker) {
+  overflow: visible;
+}
+@media (max-width: 768px) {
+  .card:has(.grade-picker) { overflow: visible; }
+}
 .grade-picker-option {
   width: 100%;
   display: flex;

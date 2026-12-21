@@ -261,7 +261,12 @@ function configurarSeletoresDeObra(view) {
       fecharListas();
       lista.hidden = !abrir;
       rotulo.setAttribute("aria-expanded", String(abrir));
-      if (abrir) lista.querySelector("button")?.focus();
+      if (abrir) {
+        const espacoAbaixo = window.innerHeight - rotulo.getBoundingClientRect().bottom;
+        const espacoAcima = rotulo.getBoundingClientRect().top;
+        lista.classList.toggle("open-up", espacoAbaixo < 280 && espacoAcima > espacoAbaixo);
+        lista.querySelector("button")?.focus();
+      }
     });
     picker.append(rotulo, lista);
     select.after(picker);
