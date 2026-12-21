@@ -340,6 +340,7 @@ export async function salvarSub(sub) {
     obrasPorDia: Number(sub.obrasPorDia || 2),
     ativo: Boolean(sub.ativo),
     icone: sub.icone || "",
+    iconeImagem: sub.iconeImagem || "",
     modelos: {
       ...modelosPadrao(modelo),
       ...(sub.modelos || {})
@@ -369,6 +370,7 @@ export async function atualizarSub(subId, dados) {
     obrasPorDia: Number(dados.obrasPorDia || 2),
     ativo: Boolean(dados.ativo),
     icone: dados.icone || "",
+    iconeImagem: dados.iconeImagem || "",
     modelos: {
       ...modelosPadrao(modelo),
       ...(dados.modelos || {})

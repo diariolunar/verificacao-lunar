@@ -92,14 +92,22 @@ function getSubIcon(sub) {
   return "🌙";
 }
 
+function renderSubIcon(sub) {
+  const imagem = String(sub?.iconeImagem || "");
+  if (/^data:image\/(?:webp|png|jpeg);base64,[a-z0-9+/=]+$/i.test(imagem)) {
+    return `<img class="sub-symbol-image" src="${imagem}" alt="" />`;
+  }
+  return escapeHTML(getSubIcon(sub));
+}
+
 function aplicarTema() {
   const sub = getSubConfig();
 
   if (!sub) {
-    document.documentElement.style.setProperty("--accent", "#7c3aed");
-    document.documentElement.style.setProperty("--accent-dark", "#a78bfa");
-    document.documentElement.style.setProperty("--accent-soft", "rgba(124, 58, 237, 0.24)");
-    document.documentElement.style.setProperty("--topbar-gradient", "linear-gradient(90deg, rgba(16, 7, 31, 0.97) 0%, rgba(124, 58, 237, 0.30) 100%)");
+    document.documentElement.style.setProperty("--accent", "#278f83");
+    document.documentElement.style.setProperty("--accent-dark", "#69c9b9");
+    document.documentElement.style.setProperty("--accent-soft", "rgba(39, 143, 131, 0.18)");
+    document.documentElement.style.setProperty("--topbar-gradient", "#172328");
     return;
   }
 
@@ -215,6 +223,7 @@ async function renderSelecionarSub() {
 
   const botoes = subsAtivos.map(sub => `
     <button class="sub-card" type="button" data-sub="${escapeHTML(sub.id)}">
+      <span class="sub-card-symbol">${renderSubIcon(sub)}</span>
       <strong>${escapeHTML(sub.botao || sub.nome || sub.id)}</strong>
       <span>${escapeHTML(sub.subtitulo || "")}</span>
     </button>
@@ -427,7 +436,7 @@ function renderAppShell() {
           </div>
 
           <div class="topbar-actions">
-            <span class="topbar-sub-icon">${escapeHTML(getSubIcon(sub))}</span>
+            <span class="topbar-sub-icon">${renderSubIcon(sub)}</span>
           </div>
         </div>
 

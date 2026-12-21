@@ -33,6 +33,7 @@ export async function renderSubsPage(context) {
     ? subs.map(sub => `
       <article class="item-card">
         <div>
+          ${/^data:image\/(?:webp|png|jpeg);base64,/i.test(sub.iconeImagem || "") ? `<img class="sub-list-symbol" src="${sub.iconeImagem}" alt="" />` : ""}
           <h4>${escapeHTML(sub.botao || sub.nome || sub.id)}</h4>
           <p>Código: ${escapeHTML(sub.id)} • Modelo: ${escapeHTML(MODELOS_SUB[sub.modelo] || sub.modelo)}</p>
           <p>${escapeHTML(sub.subtitulo || "")}</p>
@@ -173,6 +174,13 @@ function abrirFormularioSub({ sub, refresh }) {
 
       <div class="grid grid-3">
         <div class="form-row">
+          <label for="subIconeImagem">Imagem do símbolo</label>
+          <input id="subIconeImagem" type="file" accept="image/png,image/jpeg,image/webp" />
+          <small>Imagem quadrada; será otimizada antes de salvar.</small>
+          <button class="btn secondary" type="button" id="removerIconeImagem" ${sub?.iconeImagem ? "" : "hidden"}>Remover imagem</button>
+          <img id="previewIconeImagem" src="${/^data:image\/(?:webp|png|jpeg);base64,/i.test(sub?.iconeImagem || "") ? sub.iconeImagem : ""}" alt="Prévia do símbolo" ${sub?.iconeImagem ? "" : "hidden"} />
+        </div>
+        <div class="form-row">
           <label for="subCor">Cor do tema</label>
           <input 
             id="subCor" 
@@ -277,6 +285,43 @@ function abrirFormularioSub({ sub, refresh }) {
   `);
 
   document.getElementById("cancelarSub").addEventListener("click", fecharModal);
+  let iconeImagem = sub?.iconeImagem || "";
+  const arquivoIcone = document.getElementById("subIconeImagem");
+  const previewIcone = document.getElementById("previewIconeImagem");
+  const removerIcone = document.getElementById("removerIconeImagem");
+  arquivoIcone.addEventListener("change", async () => {
+    const arquivo = arquivoIcone.files?.[0];
+    if (!arquivo) return;
+    if (!["image/png", "image/jpeg", "image/webp"].includes(arquivo.type)) {
+      mostrarToast("Use uma imagem PNG, JPEG ou WebP.");
+      arquivoIcone.value = "";
+      return;
+    }
+    try {
+      const imagem = await createImageBitmap(arquivo);
+      const canvas = document.createElement("canvas");
+      canvas.width = canvas.height = 160;
+      const lado = Math.min(imagem.width, imagem.height);
+      canvas.getContext("2d").drawImage(imagem, (imagem.width - lado) / 2, (imagem.height - lado) / 2, lado, lado, 0, 0, 160, 160);
+      imagem.close();
+      const convertido = canvas.toDataURL("image/webp", 0.78);
+      if (convertido.length > 120000) throw new Error("Imagem grande demais");
+      iconeImagem = convertido;
+      previewIcone.src = convertido;
+      previewIcone.hidden = false;
+      removerIcone.hidden = false;
+    } catch (error) {
+      console.error(error);
+      mostrarToast("Não foi possível preparar a imagem.");
+    }
+  });
+  removerIcone.addEventListener("click", () => {
+    iconeImagem = "";
+    arquivoIcone.value = "";
+    previewIcone.removeAttribute("src");
+    previewIcone.hidden = true;
+    removerIcone.hidden = true;
+  });
 
   document.getElementById("carregarModeloBaseButton").addEventListener("click", () => {
     const modeloSelecionado = document.getElementById("subModelo").value;
@@ -302,6 +347,7 @@ function abrirFormularioSub({ sub, refresh }) {
       modelo: document.getElementById("subModelo").value,
       obrasPorDia: Number(document.getElementById("subObrasPorDia").value),
       ativo: document.getElementById("subAtivo").checked,
+      iconeImagem,
       modelos: lerCamposModelo()
     };
 
