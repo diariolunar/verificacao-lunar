@@ -20,6 +20,8 @@ function membroAtivo(membro) {
   return membro?.ativo !== false;
 }
 
+let fecharPickerAoClicarFora;
+
 export async function renderGradePage(context) {
   const { state, setSubtitle, refresh } = context;
 
@@ -144,6 +146,7 @@ export async function renderGradePage(context) {
       document.getElementById(`${dia}_obra2`).value = grade[dia]?.obra2 || "";
     }
   });
+  configurarSeletoresDeObra(view);
 
   document.getElementById("salvarGradeButton").addEventListener("click", async () => {
     try {
@@ -196,6 +199,84 @@ export async function renderGradePage(context) {
       mostrarToast("Erro ao exportar grade da semana. Veja o console.");
     }
   });
+}
+
+function configurarSeletoresDeObra(view) {
+  const selects = [...view.querySelectorAll(".grade-slot select")];
+  const estado = new Map();
+
+  function atualizar() {
+    const usados = new Set(selects.map(select => select.value).filter(value => value && value !== SEM_OBRA_ID));
+    for (const select of selects) {
+      const { rotulo, lista } = estado.get(select);
+      rotulo.textContent = select.selectedOptions[0]?.textContent.trim() || "Selecione";
+      for (const botao of lista.querySelectorAll("[data-obra-option]")) {
+        const jaAdicionada = usados.has(botao.dataset.obraOption);
+        botao.classList.toggle("ja-adicionada", jaAdicionada);
+        botao.setAttribute("aria-selected", String(select.value === botao.dataset.obraOption));
+        botao.querySelector("small").textContent = jaAdicionada ? "Já adicionada" : "";
+      }
+    }
+  }
+
+  function fecharListas() {
+    for (const { lista, rotulo } of estado.values()) {
+      lista.hidden = true;
+      rotulo.setAttribute("aria-expanded", "false");
+    }
+  }
+
+  for (const select of selects) {
+    const picker = document.createElement("div");
+    picker.className = "grade-picker";
+    const rotulo = document.createElement("button");
+    rotulo.type = "button";
+    rotulo.className = "grade-picker-trigger";
+    rotulo.setAttribute("aria-haspopup", "listbox");
+    rotulo.setAttribute("aria-expanded", "false");
+    const lista = document.createElement("div");
+    lista.className = "grade-picker-list";
+    lista.setAttribute("role", "listbox");
+    lista.hidden = true;
+    for (const option of select.options) {
+      const botao = document.createElement("button");
+      botao.type = "button";
+      botao.className = "grade-picker-option";
+      botao.dataset.obraOption = option.value;
+      botao.setAttribute("role", "option");
+      const nome = document.createElement("span");
+      nome.textContent = option.textContent.trim();
+      const indicacao = document.createElement("small");
+      botao.append(nome, indicacao);
+      botao.addEventListener("click", () => {
+        select.value = option.value;
+        fecharListas();
+        atualizar();
+        rotulo.focus();
+      });
+      lista.append(botao);
+    }
+    rotulo.addEventListener("click", () => {
+      const abrir = lista.hidden;
+      fecharListas();
+      lista.hidden = !abrir;
+      rotulo.setAttribute("aria-expanded", String(abrir));
+      if (abrir) lista.querySelector("button")?.focus();
+    });
+    picker.append(rotulo, lista);
+    select.after(picker);
+    select.classList.add("grade-native-select");
+    estado.set(select, { rotulo, lista });
+  }
+  view.addEventListener("keydown", event => {
+    if (event.key === "Escape") fecharListas();
+  });
+  if (fecharPickerAoClicarFora) document.removeEventListener("click", fecharPickerAoClicarFora);
+  fecharPickerAoClicarFora = event => {
+    if (!event.target.closest(".grade-picker")) fecharListas();
+  };
+  document.addEventListener("click", fecharPickerAoClicarFora);
+  atualizar();
 }
 
 async function salvarGradeDaTela(subId, obrasPorDia) {
