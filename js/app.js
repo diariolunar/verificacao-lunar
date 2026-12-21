@@ -27,8 +27,11 @@ import {
   setRotaAtual,
   setSubAtual,
   mostrarToast,
+  copiarTexto,
   confirmarAcao
 } from "./utils.js";
+
+import { fichaConfirmacaoDoSub } from "./fichas-confirmacao.js";
 
 const root = document.getElementById("root");
 const CONFERIR_OBRAS_URL = "https://conferencialunar-g3gt.vercel.app/dashboard";
@@ -401,6 +404,10 @@ function renderAppShell() {
           ${navButton(ROTAS.GRADE, "📅", "Grade Semanal")}
           ${navButton(ROTAS.VERIFICACOES, "📜", "Verificações")}
           ${navButton(ROTAS.FICHA, "👁️", "Visualizar Ficha")}
+          <button class="nav-button" type="button" id="copiarFichaConfirmacaoButton">
+            <span>📋</span>
+            <span>Copiar Ficha de Confirmação</span>
+          </button>
           ${navButton(ROTAS.PONTUACAO, "🏆", "Pontuação")}
 
           <button class="nav-button" type="button" id="resetFichaSidebarButton">
@@ -483,6 +490,18 @@ function bindShellEvents() {
   });
 
   document.getElementById("logoutButton")?.addEventListener("click", logout);
+  document.getElementById("copiarFichaConfirmacaoButton")?.addEventListener("click", async event => {
+    const button = event.currentTarget;
+    try {
+      await copiarTexto(fichaConfirmacaoDoSub(state.subConfig));
+      button.lastElementChild.textContent = "Ficha copiada!";
+      setTimeout(() => {
+        if (button.isConnected) button.lastElementChild.textContent = "Copiar Ficha de Confirmação";
+      }, 2000);
+    } catch (error) {
+      mostrarToast("Não foi possível copiar a ficha. Tente novamente.");
+    }
+  });
   document.getElementById("pausarSubButton")?.addEventListener("click", async event => {
     const subId = state.subId;
     const pausado = !state.subConfig?.pausado;
