@@ -341,6 +341,7 @@ export async function salvarSub(sub) {
     ativo: Boolean(sub.ativo),
     icone: sub.icone || "",
     iconeImagem: sub.iconeImagem || "",
+    imagemCard: sub.imagemCard || "",
     modelos: {
       ...modelosPadrao(modelo),
       ...(sub.modelos || {})
@@ -371,6 +372,7 @@ export async function atualizarSub(subId, dados) {
     ativo: Boolean(dados.ativo),
     icone: dados.icone || "",
     iconeImagem: dados.iconeImagem || "",
+    imagemCard: dados.imagemCard || "",
     modelos: {
       ...modelosPadrao(modelo),
       ...(dados.modelos || {})

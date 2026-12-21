@@ -12,6 +12,8 @@ export function carregarImagensWattpad(root = document) {
     const tipo = imagem.dataset.wattpadTipo;
     const url = imagem.dataset.wattpadUrl;
     const key = `${tipo}:${url}`;
+    if (!url) continue;
+    imagem.hidden = false;
     imagem.addEventListener("error", () => {
       imagem.hidden = true;
     }, { once: true });
@@ -24,9 +26,9 @@ export function carregarImagensWattpad(root = document) {
       }
       const src = await cache.get(key);
       if (src && imagem.isConnected) {
+        imagem.addEventListener("load", () => imagem.classList.add("loaded"), { once: true });
         imagem.src = src;
-        imagem.hidden = false;
-      }
+      } else imagem.hidden = true;
     };
     if ("IntersectionObserver" in window) {
       const observer = new IntersectionObserver(entries => {

@@ -222,10 +222,10 @@ async function renderSelecionarSub() {
   const subsAtivos = state.subs.filter(sub => sub.ativo !== false);
 
   const botoes = subsAtivos.map(sub => `
-    <button class="sub-card" type="button" data-sub="${escapeHTML(sub.id)}">
-      <span class="sub-card-symbol">${renderSubIcon(sub)}</span>
-      <strong>${escapeHTML(sub.botao || sub.nome || sub.id)}</strong>
-      <span>${escapeHTML(sub.subtitulo || "")}</span>
+    <button class="sub-card ${/^data:image\/(?:webp|png|jpeg);base64,/i.test(sub.imagemCard || "") ? "sub-card-image" : ""}" type="button" data-sub="${escapeHTML(sub.id)}" aria-label="${escapeHTML(sub.botao || sub.nome || sub.id)}">
+      ${/^data:image\/(?:webp|png|jpeg);base64,/i.test(sub.imagemCard || "")
+        ? `<img src="${sub.imagemCard}" alt="" />`
+        : `<strong>${escapeHTML(sub.botao || sub.nome || sub.id)}</strong><span>${escapeHTML(sub.subtitulo || "")}</span>`}
     </button>
   `).join("");
 
