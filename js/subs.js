@@ -33,7 +33,7 @@ export async function renderSubsPage(context) {
     ? subs.map(sub => `
       <article class="item-card">
         <div>
-          ${/^data:image\/(?:webp|png|jpeg);base64,/i.test(sub.iconeImagem || "") ? `<img class="sub-list-symbol" src="${sub.iconeImagem}" alt="" />` : ""}
+          ${/^data:image\/(?:webp|png|jpeg);base64,/i.test(sub.iconeImagem || "") ? `<img class="sub-list-symbol" src="${sub.iconeImagem}" alt="" />` : sub.id === "A17" ? `<img class="sub-list-symbol" src="./assets/subs/a17.png" alt="" />` : ""}
           <h4>${escapeHTML(sub.botao || sub.nome || sub.id)}</h4>
           <p>Código: ${escapeHTML(sub.id)} • Modelo: ${escapeHTML(MODELOS_SUB[sub.modelo] || sub.modelo)}</p>
           <p>${escapeHTML(sub.subtitulo || "")}</p>

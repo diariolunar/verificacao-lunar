@@ -1,4 +1,4 @@
-const subs = { A1: "Chama Eterna", A2: "Entre Reinos", A6: "Trono Profano", A7: "Margens de Mundos", A10: "Quasar", A13: "Luar Profano", A15: "Pétalas ao Vento", A18: "Luar Sereno", PORTAL: "Portal Lunar" };
+const subs = { A1: "Chama Eterna", A2: "Entre Reinos", A6: "Trono Profano", A7: "Margens de Mundos", A10: "Quasar", A13: "Luar Profano", A15: "Pétalas ao Vento", A17: "Luar de Prata", A18: "Luar Sereno", PORTAL: "Portal Lunar" };
 const sub = new URLSearchParams(location.search).get("sub")?.toUpperCase();
 const form = document.getElementById("cadastro");
 const mensagem = document.getElementById("mensagem");
@@ -10,7 +10,7 @@ if (!Object.hasOwn(subs, sub)) {
   document.body.dataset.sub = sub;
   const identidade = document.getElementById("identidade");
   identidade.fetchPriority = "high";
-  identidade.src = `./assets/banners/${sub.toLowerCase()}-v2.webp`;
+  identidade.src = sub === "A17" ? "./assets/subs/a17.png" : `./assets/banners/${sub.toLowerCase()}-v2.webp`;
   identidade.alt = `Identidade visual ${subs[sub]}`;
   identidade.hidden = false;
   for (const [select, campo, input] of [["longos", "longosCampo", "capitulosLongos"], ["curtos", "curtosCampo", "capitulosCurtos"]]) {

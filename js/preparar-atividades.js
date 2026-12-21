@@ -199,26 +199,30 @@ export function gerarLeituraLunar(subId, dados) {
 
 🌌 Que os mundos sejam abertos, que as leituras atravessem fronteiras,
 e que cada obra encontre seu caminho nas 𝐌𝐚𝐫𝐠𝐞𝐧𝐬 𝐝𝐞 𝐌𝐮𝐧𝐝𝐨𝐬.`,
-    A17: `⚔️✦━━━━━━━━━━━━━━━━━━━━━━━━━━━━━✦⚔️
-            🌑 𝐋𝐄𝐈𝐓𝐔𝐑𝐀 𝐋𝐔𝐍𝐀𝐑 🖤
-          𝐀-𝟏𝟕 • 𝐋𝐀̂𝐌𝐈𝐍𝐀 𝐒𝐎𝐌𝐁𝐑𝐈𝐀
-⚔️✦━━━━━━━━━━━━━━━━━━━━━━━━━━━━━✦⚔️
+    A17: `🌙✦ ⋆｡˚ ☾ ˚｡⋆ ✦🌙
+𝐀-𝟏𝟕 • 𝐋𝐔𝐀𝐑 𝐃𝐄 𝐏𝐑𝐀𝐓𝐀
+━━━━━━━ ☽✧☾ ━━━━━━━
+🌕 𝐋𝐄𝐈𝐓𝐔𝐑𝐀 𝐋𝐔𝐍𝐀𝐑
+━━━━━━━ ☽✧☾ ━━━━━━━
 
 📖 𝐎𝐛𝐫𝐚: ${dados.obra}
-🗡️ 𝐀𝐮𝐭𝐨𝐫(𝐚): ${dados.autor}
-⚔️ 𝐔𝐬𝐞𝐫: ${dados.user}
-⚫ 𝐋𝐢𝐧𝐤: ${dados.link}
+✦ 𝐀𝐮𝐭𝐨𝐫(𝐚): ${dados.autor}
+✧ 𝐔𝐬𝐞𝐫: ${dados.user}
+🔗 𝐋𝐢𝐧𝐤: ${dados.link}
 
 🌒 𝐎 𝐩𝐫𝐨́𝐥𝐨𝐠𝐨 𝐜𝐨𝐧𝐭𝐞́𝐦 𝐦𝐚𝐢𝐬 𝐝𝐞 𝟏𝐊 𝐝𝐞 𝐩𝐚𝐥𝐚𝐯𝐫𝐚𝐬? ${prologo}
 
-⚔️ 𝐀𝐥𝐠𝐮𝐦 𝐜𝐚𝐩𝐢́𝐭𝐮𝐥𝐨 𝐮𝐥𝐭𝐫𝐚𝐩𝐚𝐬𝐬𝐚 𝟒.𝟏𝐊 𝐩𝐚𝐥𝐚𝐯𝐫𝐚𝐬? ${capitulos}
+🌕 𝐀𝐥𝐠𝐮𝐦 𝐜𝐚𝐩𝐢́𝐭𝐮𝐥𝐨 𝐮𝐥𝐭𝐫𝐚𝐩𝐚𝐬𝐬𝐚 𝟒.𝟏𝐊 𝐩𝐚𝐥𝐚𝐯𝐫𝐚𝐬? ${capitulos}
 
-🛡️ 𝐀𝐥𝐠𝐮𝐦 𝐜𝐚𝐩𝐢́𝐭𝐮𝐥𝐨 𝐭𝐞𝐦 𝟓𝟎𝟎 𝐩𝐚𝐥𝐚𝐯𝐫𝐚𝐬 𝐨𝐮 𝐦𝐞𝐧𝐨𝐬? ${capitulosCurtos}
+🌘 𝐀𝐥𝐠𝐮𝐦 𝐜𝐚𝐩𝐢́𝐭𝐮𝐥𝐨 𝐭𝐞𝐦 𝟓𝟎𝟎 𝐩𝐚𝐥𝐚𝐯𝐫𝐚𝐬 𝐨𝐮 𝐦𝐞𝐧𝐨𝐬? ${capitulosCurtos}
 
-⚔️✦━━━━━━━━━━━━━━━━━━━━━━━━━━━━━✦⚔️
-🖤 𝐌𝐚𝐢𝐬 𝐮𝐦𝐚 𝐥𝐚̂𝐦𝐢𝐧𝐚 𝐟𝐨𝐢 𝐬𝐚𝐜𝐚𝐝𝐚, 𝐦𝐚𝐢𝐬 𝐮𝐦𝐚
-𝐡𝐢𝐬𝐭𝐨́𝐫𝐢𝐚 𝐟𝐨𝐢 𝐚𝐟𝐢𝐚𝐝𝐚 𝐧𝐚 𝐋𝐚̂𝐦𝐢𝐧𝐚 𝐒𝐨𝐦𝐛𝐫𝐢𝐚.
-⚔️✦━━━━━━━━━━━━━━━━━━━━━━━━━━━━━✦⚔️`
+━━━━━━━ ☽✧☾ ━━━━━━━
+
+🤍 𝐒𝐨𝐛 𝐚 𝐥𝐮𝐳 𝐩𝐫𝐚𝐭𝐞𝐚𝐝𝐚 𝐝𝐚 𝐥𝐮𝐚, 𝐧𝐨𝐯𝐚𝐬 𝐩𝐚́𝐠𝐢𝐧𝐚𝐬 𝐬𝐞 𝐚𝐛𝐫𝐞𝐦, 𝐧𝐨𝐯𝐨𝐬 𝐮𝐧𝐢𝐯𝐞𝐫𝐬𝐨𝐬 𝐝𝐞𝐬𝐩𝐞𝐫𝐭𝐚𝐦 𝐞 𝐦𝐚𝐢𝐬 𝐮𝐦𝐚 𝐡𝐢𝐬𝐭𝐨́𝐫𝐢𝐚 𝐠𝐚𝐧𝐡𝐚 𝐬𝐞𝐮 𝐥𝐮𝐠𝐚𝐫 𝐞𝐧𝐭𝐫𝐞 𝐚𝐬 𝐞𝐬𝐭𝐫𝐞𝐥𝐚𝐬.
+
+━━━━━━━ ☽✧☾ ━━━━━━━
+𝐀-𝟏𝟕 • 𝐋𝐔𝐀𝐑 𝐃𝐄 𝐏𝐑𝐀𝐓𝐀
+🌙✦ ⋆｡˚ ☾ ˚｡⋆ ✦🌙`
   };
 
   return modelos[subId] ?? `🌙 Leitura Lunar • ${subId}\n\nObra: ${dados.obra}\nAutor(a): ${dados.autor}\nUser: ${dados.user}\nLink: ${dados.link}\n\nPrólogo com mais de 1.000 palavras? ${prologo}\nCapítulos com mais de 4.100 palavras: ${capitulos}\nCapítulos com menos de 500 palavras: ${capitulosCurtos}`;
@@ -359,25 +363,31 @@ export function gerarChuvaEstrelas(subId, dados) {
 
 🌌 Que os mundos sejam abertos, que as leituras atravessem fronteiras,
 e que cada obra encontre seu caminho nas 𝐌𝐚𝐫𝐠𝐞𝐧𝐬 𝐝𝐞 𝐌𝐮𝐧𝐝𝐨𝐬.`,
-    A17: `⚔️✦━━━━━━━━━━━━━━━━━━━━━━━━━━━━━✦⚔️
-      🌑 CHUVA DE ESTRELAS 🖤
-          𝐀-𝟏𝟕 • 𝐋𝐀̂𝐌𝐈𝐍𝐀 𝐒𝐎𝐌𝐁𝐑𝐈𝐀
-⚔️✦━━━━━━━━━━━━━━━━━━━━━━━━━━━━━✦⚔️
+    A17: `🌙✦ ⋆｡˚ ☾ ˚｡⋆ ✦🌙
+𝐀-𝟏𝟕 • 𝐋𝐔𝐀𝐑 𝐃𝐄 𝐏𝐑𝐀𝐓𝐀
+━━━━━━━ ☽✧☾ ━━━━━━━
+🌠 𝐂𝐇𝐔𝐕𝐀 𝐃𝐄 𝐄𝐒𝐓𝐑𝐄𝐋𝐀𝐒
+━━━━━━━ ☽✧☾ ━━━━━━━
 
 📖 𝐎𝐛𝐫𝐚: ${dados.obra}
-🗡️ 𝐀𝐮𝐭𝐨𝐫(𝐚): ${dados.autor}
-⚔️ 𝐔𝐬𝐞𝐫: ${dados.user}
-⚫ 𝐋𝐢𝐧𝐤: ${dados.link}
-♠️ Número de Capítulos: ${dados.numeroCapitulos}
+✦ 𝐀𝐮𝐭𝐨𝐫(𝐚): ${dados.autor}
+✧ 𝐔𝐬𝐞𝐫: ${dados.user}
+🔗 𝐋𝐢𝐧𝐤: ${dados.link}
+💫 𝐍𝐮́𝐦𝐞𝐫𝐨 𝐝𝐞 𝐂𝐚𝐩𝐢́𝐭𝐮𝐥𝐨𝐬: ${dados.numeroCapitulos}
 
-🌒 PRAZO: Sábado - Dia ${prazo} às 12h
-⚔️ Enviar o vídeo ou os prints para a ADM Duda: +55 35 9868-4945
+━━━━━━━ ☽✧☾ ━━━━━━━
 
-⚔️✦━━━━━━━━━━━━━━━━━━━━━━━━━━━━━✦⚔️
-🖤 𝐌𝐚𝐢𝐬 𝐮𝐦𝐚 𝐥𝐚̂𝐦𝐢𝐧𝐚 𝐟𝐨𝐢 𝐬𝐚𝐜𝐚𝐝𝐚,
-𝐦𝐚𝐢𝐬 𝐮𝐦𝐚 𝐡𝐢𝐬𝐭𝐨́𝐫𝐢𝐚 𝐟𝐨𝐢 𝐚𝐟𝐢𝐚𝐝𝐚
-𝐧𝐚 𝐋𝐚̂𝐦𝐢𝐧𝐚 𝐒𝐨𝐦𝐛𝐫𝐢𝐚.
-⚔️✦━━━━━━━━━━━━━━━━━━━━━━━━━━━━━✦⚔️`
+⏳ 𝐏𝐑𝐀𝐙𝐎: Sábado - Dia ${prazo} às 12h
+
+📲 Enviar o vídeo ou os prints para a ADM Duda: +55 35 9868-4945
+
+━━━━━━━ ☽✧☾ ━━━━━━━
+
+🤍 𝐐𝐮𝐞 𝐜𝐚𝐝𝐚 𝐯𝐨𝐭𝐨 𝐬𝐞𝐣𝐚 𝐮𝐦𝐚 𝐞𝐬𝐭𝐫𝐞𝐥𝐚, 𝐪𝐮𝐞 𝐜𝐚𝐝𝐚 𝐡𝐢𝐬𝐭𝐨́𝐫𝐢𝐚 𝐠𝐚𝐧𝐡𝐞 𝐮𝐦 𝐧𝐨𝐯𝐨 𝐛𝐫𝐢𝐥𝐡𝐨 𝐞 𝐪𝐮𝐞, 𝐣𝐮𝐧𝐭𝐨𝐬, 𝐢𝐥𝐮𝐦𝐢𝐧𝐞𝐦𝐨𝐬 𝐨 𝐟𝐢𝐫𝐦𝐚𝐦𝐞𝐧𝐭𝐨 𝐝𝐨 𝐋𝐮𝐚𝐫 𝐝𝐞 𝐏𝐫𝐚𝐭𝐚.
+
+━━━━━━━ ☽✧☾ ━━━━━━━
+𝐀-𝟏𝟕 • 𝐋𝐔𝐀𝐑 𝐃𝐄 𝐏𝐑𝐀𝐓𝐀
+🌙✦ ⋆｡˚ ☾ ˚｡⋆ ✦🌙`
   };
 
   return modelos[subId] ?? `✨ Chuva de Estrelas • ${subId}\n\nObra: ${dados.obra}\nAutor(a): ${dados.autor}\nUser: ${dados.user}\nLink: ${dados.link}\nNúmero de capítulos: ${dados.numeroCapitulos}\n\nPRAZO: Sábado - Dia ${prazo} às 12h\nEnviar o vídeo ou os prints para a ADM Duda: +55 35 9868-4945`;

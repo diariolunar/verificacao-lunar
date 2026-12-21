@@ -180,6 +180,16 @@ function montarAlternativa(obra, sub) {
 
   const linhas = [];
 
+  if (sub?.modelo === "lamina") {
+    linhas.push("⋆｡˚ ✦ ─────── ✦ ˚｡⋆", "💫 𝐏𝐀𝐑𝐀 𝐐𝐔𝐄𝐌 𝐉𝐀́ 𝐋𝐄𝐔", "⋆｡˚ ✦ ─────── ✦ ˚｡⋆", "");
+    linhas.push(`📖 𝐎𝐁𝐑𝐀: ${obra.alternativaTitulo || ""}`);
+    linhas.push(`🔗 𝐋𝐈𝐍𝐊: ${formatarLinkMarkdown(obra.alternativaLink)}`);
+    linhas.push("", `⚠️ 𝐎𝐁𝐒.: ${regraLeituraAlternativa(obra, sub.modelo)}`);
+    const obs = montarObservacoesAlternativa(obra);
+    if (obs) linhas.push("", obs);
+    return linhas.join("\n");
+  }
+
   if (sub?.modelo === "trono") {
     linhas.push("🔥 𝐏𝐀𝐑𝐀 𝐐𝐔𝐄𝐌 𝐉𝐀́ 𝐋𝐄𝐔:");
     linhas.push("");

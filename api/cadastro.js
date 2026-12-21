@@ -12,7 +12,7 @@ function linkKey(s) {
 module.exports = async (req,res) => {
   res.setHeader('Cache-Control','no-store');
   if(req.method !== 'POST') return res.status(405).end();
-  const d=req.body || {}, subs=['A1','A2','A6','A7','A10','A13','A15','A18','PORTAL'];
+  const d=req.body || {}, subs=['A1','A2','A6','A7','A10','A13','A15','A17','A18','PORTAL'];
   const bad=()=>res.status(400).json({status:'invalido'});
   if(!subs.includes(d.sub))return bad();
   const f={};

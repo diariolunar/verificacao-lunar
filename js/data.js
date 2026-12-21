@@ -18,6 +18,7 @@ import { getTodayISO, ordenarPorCriacao } from "./utils.js";
 const MIGRACAO_SUBS_OFICIAIS_ID = "recadastro_subs_oficiais_modelos_a10_a17_2026_07_31";
 const MIGRACAO_A3_DUAS_OBRAS_ID = "ajuste_a3_duas_obras_2026_08_20";
 const MIGRACAO_GRADE_PADRAO_A2_A3_ID = "grade_padrao_a2_a3_2026_08_20";
+const MIGRACAO_A17_LUAR_DE_PRATA_ID = "a17_luar_de_prata_modelos_2026_08_24";
 const SUBS_EXCLUIDOS_ID = "subs_excluidos_intencionalmente";
 
 function subDoc(subId) {
@@ -183,6 +184,19 @@ export async function criarSubsPadraoSeNecessario() {
       .filter(([id, excluido]) => id !== "atualizadoEm" && excluido === true)
       .map(([id]) => id)
   );
+  const migracaoA17Snap = await getDoc(configDoc(MIGRACAO_A17_LUAR_DE_PRATA_ID));
+  if (!migracaoA17Snap.exists() && subsExistentes.has("A17") && !subsExcluidos.has("A17")) {
+    const padraoA17 = DEFAULT_SUBS.A17;
+    await updateDoc(subDoc("A17"), {
+      nome: padraoA17.nome,
+      botao: padraoA17.botao,
+      cor: padraoA17.cor,
+      modelo: padraoA17.modelo,
+      modelos: DEFAULT_MODELOS.lamina,
+      atualizadoEm: getTodayISO()
+    });
+    await setDoc(configDoc(MIGRACAO_A17_LUAR_DE_PRATA_ID), { aplicadoEm: getTodayISO() });
+  }
   const deveRecadastrarSubsOficiais = !migracaoSnap.exists();
   const idsOficiais = new Set(SUBS_OFICIAIS);
 

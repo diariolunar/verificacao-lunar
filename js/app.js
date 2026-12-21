@@ -98,6 +98,9 @@ function renderSubIcon(sub) {
   if (/^data:image\/(?:webp|png|jpeg);base64,[a-z0-9+/=]+$/i.test(imagem)) {
     return `<img class="sub-symbol-image" src="${imagem}" alt="" />`;
   }
+  if (sub?.id === "A17") {
+    return `<img class="sub-symbol-image" src="./assets/subs/a17.png" alt="" />`;
+  }
   return escapeHTML(getSubIcon(sub));
 }
 
