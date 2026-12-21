@@ -1536,6 +1536,7 @@ textarea:focus { box-shadow: 0 0 0 2px var(--accent-soft); }
 }
 .card-header h3 { font-size: 1.16rem; }
 .card-header p { max-width: 70ch; }
+.member-header-actions { display: flex; flex-wrap: wrap; gap: 8px; flex-shrink: 0; }
 .item-list {
   gap: 0;
   border: 1px solid var(--border);
@@ -1581,6 +1582,8 @@ textarea:focus { box-shadow: 0 0 0 2px var(--accent-soft); }
   .dashboard-grid { grid-template-columns: 1fr; }
   .dashboard-card { min-height: 88px; padding: 12px 14px; }
   .card-header { align-items: stretch; }
+  .member-header-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+  .member-header-actions .btn { min-width: 0; white-space: normal; }
   .item-list { overflow: visible; }
   .item-card { padding: 16px; }
   .item-actions {

@@ -9,11 +9,14 @@ import {
 import {
   abrirModal,
   fecharModal,
+  copiarTexto,
   escapeHTML,
   mostrarToast,
   confirmarAcao
 } from "./utils.js";
 import { carregarImagensWattpad, perfilDoMembro } from "./wattpad-imagens.js";
+
+const SUBS_COM_CADASTRO_PUBLICO = new Set(["A1", "A2", "A6", "A7", "A10", "A13", "A15", "A17", "A18", "PORTAL"]);
 
 function membroAtivo(membro) {
   return membro?.ativo !== false;
@@ -84,7 +87,10 @@ export async function renderMembrosPage(context) {
           <p>Cadastre os leitores do sub, seus usuarios e a semana atual de cada um.</p>
         </div>
 
-        <button class="btn" type="button" id="novoMembroButton">+ Novo Membro</button>
+        <div class="member-header-actions">
+          <button class="btn secondary" type="button" id="copiarLinkCadastroButton" ${SUBS_COM_CADASTRO_PUBLICO.has(state.subId) ? "" : "disabled title=\"Cadastro público indisponível para este sub\""}>Copiar Link de Cadastro</button>
+          <button class="btn" type="button" id="novoMembroButton">+ Novo Membro</button>
+        </div>
       </div>
 
       <div class="tabs">
@@ -117,6 +123,22 @@ export async function renderMembrosPage(context) {
       refresh,
       membro: null
     });
+  });
+
+  document.getElementById("copiarLinkCadastroButton")?.addEventListener("click", async event => {
+    const button = event.currentTarget;
+    const url = new URL("/cadastro.html", window.location.origin);
+    url.searchParams.set("sub", state.subId);
+
+    try {
+      await copiarTexto(url.href);
+      button.textContent = "Link copiado!";
+      setTimeout(() => {
+        if (button.isConnected) button.textContent = "Copiar Link de Cadastro";
+      }, 2000);
+    } catch {
+      mostrarToast("Não foi possível copiar o link de cadastro.");
+    }
   });
 
   document.querySelectorAll("[data-aba-membros]").forEach(button => {
