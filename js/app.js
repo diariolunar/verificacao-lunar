@@ -104,10 +104,10 @@ function aplicarTema() {
   const sub = getSubConfig();
 
   if (!sub) {
-    document.documentElement.style.setProperty("--accent", "#278f83");
-    document.documentElement.style.setProperty("--accent-dark", "#69c9b9");
-    document.documentElement.style.setProperty("--accent-soft", "rgba(39, 143, 131, 0.18)");
-    document.documentElement.style.setProperty("--topbar-gradient", "#172328");
+    document.documentElement.style.setProperty("--accent", "#8451c6");
+    document.documentElement.style.setProperty("--accent-dark", "#c7a6f3");
+    document.documentElement.style.setProperty("--accent-soft", "rgba(132, 81, 198, 0.18)");
+    document.documentElement.style.setProperty("--topbar-gradient", "#1e152c");
     return;
   }
 
